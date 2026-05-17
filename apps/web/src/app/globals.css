@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 262 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #a855f7, #6366f1, #3b82f6);
+}
+
+/* Glass card utility */
+.glass-card {
+  @apply border border-white/10 backdrop-blur-sm;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Glow effect */
+.glow-primary {
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.25);
+}
+
+/* Markdown prose styles for note viewer */
+.prose {
+  color: hsl(var(--foreground));
+  line-height: 1.75;
+}
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  color: #fff;
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+.prose h1 { font-size: 1.5rem; }
+.prose h2 { font-size: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.3em; }
+.prose h3 { font-size: 1.1rem; }
+.prose p { margin-bottom: 0.85em; color: hsl(var(--muted-foreground)); }
+.prose strong { color: #e2e8f0; font-weight: 600; }
+.prose em { color: #c4b5fd; }
+.prose ul, .prose ol { margin: 0.75em 0; padding-left: 1.5em; }
+.prose li { margin-bottom: 0.35em; color: hsl(var(--muted-foreground)); }
+.prose li::marker { color: #7c3aed; }
+.prose code {
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 0.25rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.85em;
+  color: #c4b5fd;
+  font-family: var(--font-geist-mono), monospace;
+}
+.prose pre {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #a5f3fc;
+}
+.prose blockquote {
+  border-left: 3px solid #7c3aed;
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  background: rgba(124, 58, 237, 0.06);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: hsl(var(--muted-foreground));
+}
+.prose a { color: #a78bfa; text-decoration: underline; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+.prose th { background: rgba(255,255,255,0.05); padding: 0.5em 0.75em; text-align: left; font-weight: 600; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.prose td { padding: 0.5em 0.75em; border-bottom: 1px solid rgba(255,255,255,0.05); color: hsl(var(--muted-foreground)); }
+.prose hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 1.5em 0; }
